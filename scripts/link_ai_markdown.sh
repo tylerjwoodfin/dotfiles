@@ -96,12 +96,13 @@ link_path() {
   run mkdir -p "$(dirname "$dest")"
   if [[ "$mode" == "copy" ]]; then
     if [[ -e "$dest" && ! -L "$dest" ]]; then
-      local src_inode dest_inode
-      src_inode="$(stat -f '%i' "$src" 2>/dev/null || true)"
-      dest_inode="$(stat -f '%i' "$dest" 2>/dev/null || true)"
-      if [[ -n "$src_inode" && "$src_inode" == "$dest_inode" ]]; then
+      if [[ "$src" -ef "$dest" ]]; then
         # Replace a hardlink with an independent copy of the same bytes.
         run rm -f "$dest"
+      elif cmp -s "$src" "$dest"; then
+        # Already up to date: no backup, so the nightly run does not report a change.
+        echo "ok $dest"
+        return 0
       else
         backup_if_real "$dest"
       fi
