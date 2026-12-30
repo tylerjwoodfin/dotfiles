@@ -7,6 +7,6 @@ description: >-
   homeassistant.local / 192.168.1.25:8123.
 ---
 
-# Home Assistant (Cursor)
+# Home Assistant
 
 Follow `~/git/agents/tools/homeassistant.md`.

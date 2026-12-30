@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the command launcher."""
 
+import importlib.util
 import os
 import shlex
 import shutil
@@ -449,6 +450,9 @@ class LauncherTests(unittest.TestCase):
             os.environ[key] = previous
 
 
+@unittest.skipUnless(
+    importlib.util.find_spec("textual"), "needs textual (pip install -r requirements.txt)"
+)
 class LauncherTuiTests(unittest.IsolatedAsyncioTestCase):
     """Headless Textual checks for the preview and hidden toggle."""
 

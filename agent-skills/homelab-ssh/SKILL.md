@@ -6,6 +6,6 @@ description: >-
   icecream, cloud, or asks to run something on those machines.
 ---
 
-# Homelab SSH (Cursor)
+# Homelab SSH
 
 Follow `~/git/agents/tools/homelab-ssh.md`.
