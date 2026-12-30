@@ -27,7 +27,7 @@ bash ~/git/dotfiles/scripts/link_ai_markdown.sh
 
 ```bash
 cd ~/git/dotfiles/scripts
-ansible-playbook playbook.yml --tags=cursor --ask-become-pass
+ansible-playbook playbook.yml --tags=agent-skills --ask-become-pass
 # stow tag also runs apply_stow.py, which calls the same linker at the end
 ansible-playbook playbook.yml --tags=stow --ask-become-pass
 ```
