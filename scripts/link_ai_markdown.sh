@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Symlink Cursor + OpenClaw adapters from ~/git/dotfiles.
+# Symlink shared agent skills + OpenClaw adapters from ~/git/dotfiles.
 # Instruction text lives in ~/git/agents. Adapters point at that checkout.
 #
 # Usage (any machine with the repo checked out):
 #   bash ~/git/dotfiles/scripts/link_ai_markdown.sh
 #   DOTFILES=~/git/dotfiles bash ~/git/dotfiles/scripts/link_ai_markdown.sh --dry-run
 #
-# Cursor agents: when Tyler asks to "symlink the AI markdown files from
-# dotfiles", run this script (see .cursor/skills/link-ai-markdown).
+# Agents: when Tyler asks to "symlink the AI markdown files from
+# dotfiles", run this script (see agent-skills/link-ai-markdown).
 set -euo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/git/dotfiles}"
@@ -21,10 +21,11 @@ usage() {
   cat <<'EOF'
 Usage: link_ai_markdown.sh [--dry-run] [--help]
 
-Symlinks Cursor/OpenClaw adapters from DOTFILES into the live paths.
+Symlinks agent skills and OpenClaw adapters from DOTFILES into the live paths.
 Instruction text is read from AGENTS_REPO (default: ~/git/agents).
 
-  Cursor skills   $DOTFILES/.cursor/skills/*  ->  ~/.cursor/skills/
+  Agent skills    $DOTFILES/agent-skills/*  ->  ~/.claude/skills/ (Claude)
+                  and ~/.agents/skills/ (Codex and other agents)
   Cursor rules    $DOTFILES/cursor/rules/*.mdc ->  $GIT_ROOT/.cursor/rules/
   OpenClaw docs   $DOTFILES/openclaw/workspace/{AGENTS,SOUL,IDENTITY,USER}.md
                   ->  ~/.openclaw/workspace/
@@ -113,6 +114,12 @@ link_path() {
     echo "copied $dest"
     return 0
   fi
+  # If a parent of dest already links into the source tree, src and dest are the
+  # same item. Linking would replace the source with a link to itself.
+  if [[ ! -L "$dest" && "$src" -ef "$dest" ]]; then
+    echo "ok $dest (same item as source)"
+    return 0
+  fi
   if [[ -e "$dest" || -L "$dest" ]]; then
     if [[ -L "$dest" ]]; then
       local current
@@ -151,8 +158,9 @@ link_children() {
   fi
 }
 
-echo "==> Cursor skills"
-link_children "$DOTFILES/.cursor/skills" "$HOME/.cursor/skills" "cursor skills"
+echo "==> Agent skills"
+link_children "$DOTFILES/agent-skills" "$HOME/.claude/skills" "claude skills"
+link_children "$DOTFILES/agent-skills" "$HOME/.agents/skills" "shared agent skills"
 
 echo "==> Cursor workspace rules"
 if [[ -d "$DOTFILES/cursor/rules" ]]; then

@@ -30,19 +30,19 @@ stow --target=$HOME .
 
 ## AI instructions
 
-Reusable agent instructions live in [`~/git/agents`](https://github.com/tylerjwoodfin/agents). This repo owns local setup: Cursor and OpenClaw adapters, symlinks, shell config, and bootstrap scripts. Adapters point at `agents`. They do not copy the instruction text.
+Reusable agent instructions live in [`~/git/agents`](https://github.com/tylerjwoodfin/agents). This repo owns local setup: shared agent skills in `agent-skills/`, OpenClaw adapters, symlinks, shell config, and bootstrap scripts. Adapters point at `agents`. They do not copy the instruction text.
 
 ```text
-agents → dotfiles installs/adapts → Cursor / OpenClaw
+agents → dotfiles installs/adapts → Claude / Codex / OpenClaw
 ```
 
-Stow cannot adopt the live Cursor and OpenClaw trees, so apply adapters with:
+Stow cannot adopt the live agent and OpenClaw trees, so apply adapters with:
 
 ```bash
 bash ~/git/dotfiles/scripts/link_ai_markdown.sh
 ```
 
-That requires `~/git/agents` to be checked out. Or ask Cursor: *symlink the AI markdown files from dotfiles*. Details:
+That requires `~/git/agents` to be checked out. Or ask your agent: *symlink the AI markdown files from dotfiles*. Details:
 [cursor/README.md](cursor/README.md), [openclaw/README.md](openclaw/README.md).
 
 ## uBlock Origin

@@ -29,5 +29,5 @@ dotfiles.
 bash ~/git/dotfiles/scripts/link_ai_markdown.sh
 ```
 
-Or in Cursor: *“symlink the AI markdown files from dotfiles”* (skill
+Or ask your agent: *“symlink the AI markdown files from dotfiles”* (skill
 `link-ai-markdown`).

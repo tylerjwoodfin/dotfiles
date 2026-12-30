@@ -7,8 +7,8 @@ description: >-
   implement ticket, fix ticket, v, or v.tyler.cloud.
 ---
 
-# TJW tickets (Cursor)
+# TJW tickets
 
 Follow `~/git/agents/tools/vikunja-ticket.md` and `~/git/agents/tools/vikunja-ticket-template.md`.
 
-When finishing a ticket from Cursor, the Vikunja comment should say it was fixed by **Cursor**.
+When finishing a ticket, the Vikunja comment should name the agent that fixed it (for example **Claude** or **Codex**).
