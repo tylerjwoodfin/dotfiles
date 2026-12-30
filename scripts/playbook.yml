@@ -219,7 +219,6 @@
               - rustdesk
               - bettertouchtool
               - wireguard
-              - cursor
               - vorssaint
               - mongodb-compass
               - itsycal
@@ -1515,21 +1514,21 @@
             msg: "⚠️ Neovim configuration failed, continuing."
           tags: nvim
 
-    # 🔹 Stow dotfiles + Cursor/OpenClaw AI markdown
+    # 🔹 Stow dotfiles + agent skills/OpenClaw AI markdown
     - name: Symlink dotfiles with stow
       ansible.builtin.command:
         cmd: python3 "{{ lookup('env', 'HOME') }}/git/dotfiles/scripts/apply_stow.py"
       become: false
       tags: stow
 
-    - name: Link Cursor + OpenClaw AI markdown from dotfiles
+    - name: Link agent skills + OpenClaw AI markdown from dotfiles
       block:
         - name: Ensure ~/git workspace exists
           ansible.builtin.file:
             path: "{{ lookup('env', 'HOME') }}/git"
             state: directory
             mode: "0755"
-          tags: cursor
+          tags: agent-skills
 
         - name: Symlink AI skills/rules/workspace markdown
           ansible.builtin.command:
@@ -1539,13 +1538,13 @@
             GIT_ROOT: "{{ lookup('env', 'HOME') }}/git"
           become: false
           tags:
-            - cursor
+            - agent-skills
             - openclaw
 
       rescue:
         - name: Log AI markdown link failure
           debug:
-            msg: "⚠️ AI markdown linking (Cursor/OpenClaw) failed, continuing."
+            msg: "⚠️ AI markdown linking (agent skills/OpenClaw) failed, continuing."
           tags:
-            - cursor
+            - agent-skills
             - openclaw
