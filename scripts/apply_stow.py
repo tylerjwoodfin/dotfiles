@@ -254,10 +254,8 @@ def main():
     # Sync BetterTouchTool settings if on icecream
     sync_bettertouchtool()
 
-    # Agent skills + OpenClaw AI markdown (see cursor/README.md, openclaw/README.md)
+    # Agent skills + OpenClaw AI markdown (see README.md, openclaw/README.md)
     link_script = DOTFILES / "scripts" / "link_ai_markdown.sh"
-    if not link_script.is_file():
-        link_script = DOTFILES / "scripts" / "link_cursor_rules.sh"
     if link_script.is_file():
         subprocess.run(["bash", str(link_script)], check=False)
 

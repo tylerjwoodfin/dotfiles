@@ -72,7 +72,10 @@ class CommandNotFoundTest(unittest.TestCase):
 
     def test_alias_works_now_and_in_a_new_shell(self):
         """The alias applies in this shell and persists to the next one."""
-        output = self.send("graet laundry", until="What did you mean by 'graet'?\r\n> ")
+        output = self.send(
+            "graet laundry",
+            until="What did you mean by 'graet'? (default: do nothing)\r\n> ",
+        )
         self.assertIn("zsh: command not found: graet", output)
         output = self.send("greet")
         self.assertIn(

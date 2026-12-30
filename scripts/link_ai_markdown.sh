@@ -12,7 +12,6 @@ set -euo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/git/dotfiles}"
 AGENTS_REPO="${AGENTS_REPO:-$HOME/git/agents}"
-GIT_ROOT="${GIT_ROOT:-$HOME/git}"
 OPENCLAW_HOME="${OPENCLAW_HOME:-$HOME/.openclaw}"
 BACKUP_DIR="${AI_MARKDOWN_BACKUP:-$HOME/dotfiles-backup/ai-markdown}"
 DRY_RUN=0
@@ -26,7 +25,8 @@ Instruction text is read from AGENTS_REPO (default: ~/git/agents).
 
   Agent skills    $DOTFILES/agent-skills/*  ->  ~/.claude/skills/ (Claude)
                   and ~/.agents/skills/ (Codex and other agents)
-  Cursor rules    $DOTFILES/cursor/rules/*.mdc ->  $GIT_ROOT/.cursor/rules/
+  Agent rules     $DOTFILES/agent-rules/AGENTS.md  ->  ~/.claude/rules/dotfiles.md
+                  and ~/.codex/AGENTS.md
   OpenClaw docs   $DOTFILES/openclaw/workspace/{AGENTS,SOUL,IDENTITY,USER}.md
                   ->  ~/.openclaw/workspace/
   OpenClaw skills $DOTFILES/openclaw/workspace/skills/*  ->  ~/.openclaw/workspace/skills/
@@ -34,7 +34,6 @@ Instruction text is read from AGENTS_REPO (default: ~/git/agents).
 Env:
   DOTFILES           default: ~/git/dotfiles
   AGENTS_REPO        default: ~/git/agents
-  GIT_ROOT           default: ~/git
   OPENCLAW_HOME      default: ~/.openclaw
   AI_MARKDOWN_BACKUP default: ~/dotfiles-backup/ai-markdown
 EOF
@@ -162,15 +161,9 @@ echo "==> Agent skills"
 link_children "$DOTFILES/agent-skills" "$HOME/.claude/skills" "claude skills"
 link_children "$DOTFILES/agent-skills" "$HOME/.agents/skills" "shared agent skills"
 
-echo "==> Cursor workspace rules"
-if [[ -d "$DOTFILES/cursor/rules" ]]; then
-  run mkdir -p "$GIT_ROOT/.cursor/rules"
-  for rule in "$DOTFILES/cursor/rules"/*.mdc; do
-    [[ -f "$rule" ]] || continue
-    name="$(basename "$rule")"
-    link_path "$rule" "$GIT_ROOT/.cursor/rules/$name"
-  done
-fi
+echo "==> Agent rules"
+link_path "$DOTFILES/agent-rules/AGENTS.md" "$HOME/.claude/rules/dotfiles.md"
+link_path "$DOTFILES/agent-rules/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 echo "==> OpenClaw workspace markdown"
 OC_SRC="$DOTFILES/openclaw/workspace"

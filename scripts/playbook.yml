@@ -1535,7 +1535,6 @@
             cmd: bash "{{ lookup('env', 'HOME') }}/git/dotfiles/scripts/link_ai_markdown.sh"
           environment:
             DOTFILES: "{{ lookup('env', 'HOME') }}/git/dotfiles"
-            GIT_ROOT: "{{ lookup('env', 'HOME') }}/git"
           become: false
           tags:
             - agent-skills
