@@ -139,7 +139,7 @@ command_not_found_handler() {
     [[ -o interactive && -t 0 && -t 1 && -t 2 ]] || return 127
     (( ${#funcstack} == 1 )) || return 127
 
-    print -r -- $'\n'"What did you mean by '$typo'?"
+    print -r -- $'\n'"What did you mean by '$typo'? (default: do nothing)"
     read -r "target?> " || return 127
     [[ -n "$target" ]] || return 127
 
