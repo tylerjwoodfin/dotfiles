@@ -11,4 +11,4 @@ description: >-
 
 Follow `~/git/agents/tools/vikunja-ticket.md` and `~/git/agents/tools/vikunja-ticket-template.md`.
 
-When finishing a ticket, the Vikunja comment should name the agent that fixed it (for example **Claude** or **Codex**).
+When finishing a ticket, the Vikunja comment should say what changed and link the PRs. Do not name the agent or add AI attribution.

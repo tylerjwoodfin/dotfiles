@@ -33,7 +33,7 @@ bash ~/git/dotfiles/scripts/link_ai_markdown.sh --dry-run
 | Source in dotfiles | Destination |
 |--------------------|-------------|
 | `agent-skills/*` | `~/.claude/skills/` (Claude) and `~/.agents/skills/` (Codex and other agents) |
-| `cursor/rules/*.mdc` | `~/git/.cursor/rules/` |
+| `agent-rules/AGENTS.md` | `~/.claude/rules/dotfiles.md` and `~/.codex/AGENTS.md` (always-on rules) |
 | `openclaw/workspace/{AGENTS,SOUL,IDENTITY,USER}.md` | `~/.openclaw/workspace/` (regular copies — OpenClaw rejects symlink and hardlink bootstrap files) |
 | `openclaw/workspace/skills/*` | `~/.openclaw/workspace/skills/` (symlinks) |
 
