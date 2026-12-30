@@ -595,8 +595,11 @@ llama() {
 # URL shortening
 # shorten url
 shorten() {
-  if [ -z "$SHORTEN_TOKEN" ]; then
-    echo "Set SHORTEN_TOKEN (export SHORTEN_TOKEN=...)" >&2
+  # Read at use time so the token never sits in a dotfile or the environment
+  local token body
+  token=$(cabinet -g keys shorten 2>/dev/null)
+  if [[ ! "$token" =~ '^[0-9a-f]{64}$' ]]; then
+    echo "shorten: no token in Cabinet (keys -> shorten) on this machine" >&2
     return 1
   fi
   if [ -z "$1" ]; then
@@ -610,7 +613,7 @@ shorten() {
     body="{\"url\":\"$1\"}"
   fi
   curl -fsS -X POST "$endpoint" \
-    -H "Authorization: Bearer $SHORTEN_TOKEN" \
+    -H @<(print -r -- "Authorization: Bearer $token") \
     -H "Content-Type: application/json" \
     -d "$body"
 }
