@@ -1,15 +1,15 @@
 ---
 name: link-ai-markdown
 description: >-
-  Symlink Cursor skills/rules and OpenClaw workspace AI markdown from
+  Symlink shared agent skills (Claude, Codex, others) and OpenClaw workspace AI markdown from
   ~/git/dotfiles onto this machine. Use when the user says symlink the AI
-  markdown files from dotfiles, link AI skills, apply cursor skills from
+  markdown files from dotfiles, link AI skills, apply agent skills from
   dotfiles, wire OpenClaw AGENTS.md, or similar.
 ---
 
 # Link AI markdown from dotfiles
 
-Reusable instruction text lives in **`~/git/agents`**. This repo owns the Cursor and OpenClaw adapters and the linker. Live paths are symlinks to those adapters.
+Reusable instruction text lives in **`~/git/agents`**. This repo owns the shared agent skills, the OpenClaw adapters, and the linker. Live paths are symlinks to those adapters.
 
 ## Do this
 
@@ -32,7 +32,7 @@ bash ~/git/dotfiles/scripts/link_ai_markdown.sh --dry-run
 
 | Source in dotfiles | Destination |
 |--------------------|-------------|
-| `.cursor/skills/*` | `~/.cursor/skills/` |
+| `agent-skills/*` | `~/.claude/skills/` (Claude) and `~/.agents/skills/` (Codex and other agents) |
 | `cursor/rules/*.mdc` | `~/git/.cursor/rules/` |
 | `openclaw/workspace/{AGENTS,SOUL,IDENTITY,USER}.md` | `~/.openclaw/workspace/` (regular copies — OpenClaw rejects symlink and hardlink bootstrap files) |
 | `openclaw/workspace/skills/*` | `~/.openclaw/workspace/skills/` (symlinks) |
@@ -41,7 +41,7 @@ Existing **real files** at a destination are moved once under `~/dotfiles-backup
 
 ## Do not
 
-- Edit or commit Cursor product skills under `~/.cursor/skills-cursor/`.
+- Edit or commit skills that an agent installs itself (such as `~/.claude/skills/synced/` or `~/.codex/skills/.system/`).
 - Commit secrets (`openclaw.json`, bot tokens, API keys).
 - Copy files instead of running the script (breaks the single-source model).
 - Link `DREAMS.md`, `MEMORY.md`, or `memory/` (machine-local / generated).
