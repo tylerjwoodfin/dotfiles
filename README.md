@@ -57,6 +57,10 @@ if [ -f $HOME/git/dotfiles/zsh/common.zsh ]; then
 fi
 ```
 
+### Mistyped commands
+
+When a command typed at the prompt is not found, zsh asks what you meant and saves the answer as an alias. Press Enter to skip. Aliases are stored per machine in `~/.zsh_typo_aliases`; edit that file to change or remove one.
+
 ### 🔁 About Zsh Aliases / Env Vars
 
 Many aliases and environment variables are pulled from [Cabinet](https://www.github.com/tylerjwoodfin/cabinet) and injected at shell startup.
