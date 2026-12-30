@@ -119,6 +119,48 @@ zle -N autotab
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
 
+# ----------------------
+# COMMAND NOT FOUND (offer an alias)
+# ----------------------
+# A mistyped command asks what was meant and saves the answer as an alias.
+# Aliases are kept per machine in this file; edit it to change or remove one.
+TYPO_ALIASES_FILE=${TYPO_ALIASES_FILE:-$HOME/.zsh_typo_aliases}
+
+# zsh runs this handler in a subshell, so an alias set here would be lost.
+# It is written to TYPO_ALIASES_FILE, which load_typo_aliases reads back.
+# launcher-hidden
+command_not_found_handler() {
+    emulate -L zsh
+    local typo="$1" target
+    print -ru2 -- "zsh: command not found: $typo"
+
+    # Only ask about commands typed at the prompt, not ones missing inside a
+    # function, sourced file, pipeline, or script.
+    [[ -o interactive && -t 0 && -t 1 && -t 2 ]] || return 127
+    (( ${#funcstack} == 1 )) || return 127
+
+    print "\nWhat did you mean?"
+    read -r "target?> " || return 127
+    [[ -n "$target" ]] || return 127
+
+    if ! whence -- "${target%% *}" >/dev/null; then
+        print -r -- "${target%% *} is not a command either; no alias created."
+        return 127
+    fi
+
+    print -r -- "alias -- ${(q)typo}=${(qq)target}" >> "$TYPO_ALIASES_FILE" || return 127
+    local green=$'\e[32m' reset=$'\e[0m'
+    print -r -- $'\n'"${green}${typo}${reset} is now aliased to ${green}${target}${reset}."
+    return 127
+}
+
+# launcher-hidden
+load_typo_aliases() {
+    [[ -r "$TYPO_ALIASES_FILE" ]] && source "$TYPO_ALIASES_FILE"
+}
+typeset -gaU precmd_functions
+precmd_functions+=(load_typo_aliases)
+
 # NNN configuration
 if [[ " ${DOTFILES_OPTS[@]} " =~ " nnn " ]]; then
     BOOKMARKS_FILE="$HOME/syncthing/network/bookmarks.md"
