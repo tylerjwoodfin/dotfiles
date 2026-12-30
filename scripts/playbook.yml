@@ -1269,9 +1269,11 @@
           tags: gitea-restore
           ignore_errors: yes
 
+        # sudo on rainbow needs a password, so root-only files (live Pi-hole config) are
+        # skipped here. Restore those from the Borg backup.
         - name: Restore docker repository from rainbow
           ansible.builtin.shell: |
-            rsync -av --exclude='.git' --rsync-path="sudo rsync" tyler@{{ rainbow_ip }}:~/git/docker/ {{ lookup('env', 'HOME') }}/git/docker/ || true
+            rsync -av --exclude='.git' tyler@{{ rainbow_ip }}:~/git/docker/ {{ lookup('env', 'HOME') }}/git/docker/ || true
           become: false
           when: not docker_dir.stat.exists
           tags: gitea-restore
