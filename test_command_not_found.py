@@ -72,7 +72,7 @@ class CommandNotFoundTest(unittest.TestCase):
 
     def test_alias_works_now_and_in_a_new_shell(self):
         """The alias applies in this shell and persists to the next one."""
-        output = self.send("graet laundry", until="mean?\r\n> ")
+        output = self.send("graet laundry", until="What did you mean by 'graet'?\r\n> ")
         self.assertIn("zsh: command not found: graet", output)
         output = self.send("greet")
         self.assertIn(
@@ -106,7 +106,7 @@ class CommandNotFoundTest(unittest.TestCase):
             with self.subTest(line=line):
                 output = self.send(line)
                 self.assertIn("command not found", output)
-                self.assertNotIn("What did you mean?", output)
+                self.assertNotIn("What did you mean", output)
 
     def test_no_prompt_from_sourced_file(self):
         """Sourced files only print the error."""
@@ -114,7 +114,7 @@ class CommandNotFoundTest(unittest.TestCase):
         script.write_text("missing_in_script\n", encoding="utf-8")
         output = self.send(f"source {script}")
         self.assertIn("command not found: missing_in_script", output)
-        self.assertNotIn("What did you mean?", output)
+        self.assertNotIn("What did you mean", output)
 
     def test_status_is_still_127(self):
         """The usual exit status is kept."""
