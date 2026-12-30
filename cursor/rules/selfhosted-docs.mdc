@@ -1,8 +1,0 @@
----
-description: Use ~/syncthing/notes/docs/selfhosted for homelab / selfhosted guidance
-alwaysApply: true
----
-
-# Selfhosted docs (homelab)
-
-Follow `~/git/agents/tools/selfhosted-docs.md`.

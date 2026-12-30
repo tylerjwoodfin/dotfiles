@@ -192,7 +192,7 @@ OPTIONS+=("downloads" "Open external app download links" OFF)
 OPTIONS+=("borg" "Set BorgBackup passphrase" OFF)
 OPTIONS+=("clone" "Clone all GitHub repositories (run SEPARATELY after SSH!)" OFF)
 OPTIONS+=("stow" "Run Stow to symlink dotfiles" OFF)
-OPTIONS+=("cursor" "Link Cursor Vikunja-ticket skill and ~/git rules" OFF)
+OPTIONS+=("agent-skills" "Link shared agent skills (Claude, Codex) and OpenClaw markdown" OFF)
 
 SELECTED=$(whiptail --title "Select Setup Options" --checklist \
 "Choose items to install (use Space to select, Enter to confirm):" 20 78 15 \
@@ -263,7 +263,7 @@ if [[ "$SELECTED" == *"borg"* ]]; then
     "$SCRIPT_DIR/borg_passphrase.sh"
 fi
 
-# Stow and Cursor linking run via Ansible tags (stow / cursor) in playbook.yml
+# Stow and agent skill linking run via Ansible tags (stow / agent-skills) in playbook.yml
 
 # Final instructions
 if [[ "$SELECTED" == *"ssh"* ]]; then

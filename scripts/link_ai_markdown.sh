@@ -1,18 +1,17 @@
 #!/usr/bin/env bash
-# Symlink Cursor + OpenClaw adapters from ~/git/dotfiles.
+# Symlink shared agent skills + OpenClaw adapters from ~/git/dotfiles.
 # Instruction text lives in ~/git/agents. Adapters point at that checkout.
 #
 # Usage (any machine with the repo checked out):
 #   bash ~/git/dotfiles/scripts/link_ai_markdown.sh
 #   DOTFILES=~/git/dotfiles bash ~/git/dotfiles/scripts/link_ai_markdown.sh --dry-run
 #
-# Cursor agents: when Tyler asks to "symlink the AI markdown files from
-# dotfiles", run this script (see .cursor/skills/link-ai-markdown).
+# Agents: when Tyler asks to "symlink the AI markdown files from
+# dotfiles", run this script (see agent-skills/link-ai-markdown).
 set -euo pipefail
 
 DOTFILES="${DOTFILES:-$HOME/git/dotfiles}"
 AGENTS_REPO="${AGENTS_REPO:-$HOME/git/agents}"
-GIT_ROOT="${GIT_ROOT:-$HOME/git}"
 OPENCLAW_HOME="${OPENCLAW_HOME:-$HOME/.openclaw}"
 BACKUP_DIR="${AI_MARKDOWN_BACKUP:-$HOME/dotfiles-backup/ai-markdown}"
 DRY_RUN=0
@@ -21,11 +20,13 @@ usage() {
   cat <<'EOF'
 Usage: link_ai_markdown.sh [--dry-run] [--help]
 
-Symlinks Cursor/OpenClaw adapters from DOTFILES into the live paths.
+Symlinks agent skills and OpenClaw adapters from DOTFILES into the live paths.
 Instruction text is read from AGENTS_REPO (default: ~/git/agents).
 
-  Cursor skills   $DOTFILES/.cursor/skills/*  ->  ~/.cursor/skills/
-  Cursor rules    $DOTFILES/cursor/rules/*.mdc ->  $GIT_ROOT/.cursor/rules/
+  Agent skills    $DOTFILES/agent-skills/*  ->  ~/.claude/skills/ (Claude)
+                  and ~/.agents/skills/ (Codex and other agents)
+  Agent rules     $DOTFILES/agent-rules/AGENTS.md  ->  ~/.claude/rules/dotfiles.md
+                  and ~/.codex/AGENTS.md
   OpenClaw docs   $DOTFILES/openclaw/workspace/{AGENTS,SOUL,IDENTITY,USER}.md
                   ->  ~/.openclaw/workspace/
   OpenClaw skills $DOTFILES/openclaw/workspace/skills/*  ->  ~/.openclaw/workspace/skills/
@@ -33,7 +34,6 @@ Instruction text is read from AGENTS_REPO (default: ~/git/agents).
 Env:
   DOTFILES           default: ~/git/dotfiles
   AGENTS_REPO        default: ~/git/agents
-  GIT_ROOT           default: ~/git
   OPENCLAW_HOME      default: ~/.openclaw
   AI_MARKDOWN_BACKUP default: ~/dotfiles-backup/ai-markdown
 EOF
@@ -113,6 +113,12 @@ link_path() {
     echo "copied $dest"
     return 0
   fi
+  # If a parent of dest already links into the source tree, src and dest are the
+  # same item. Linking would replace the source with a link to itself.
+  if [[ ! -L "$dest" && "$src" -ef "$dest" ]]; then
+    echo "ok $dest (same item as source)"
+    return 0
+  fi
   if [[ -e "$dest" || -L "$dest" ]]; then
     if [[ -L "$dest" ]]; then
       local current
@@ -151,18 +157,13 @@ link_children() {
   fi
 }
 
-echo "==> Cursor skills"
-link_children "$DOTFILES/.cursor/skills" "$HOME/.cursor/skills" "cursor skills"
+echo "==> Agent skills"
+link_children "$DOTFILES/agent-skills" "$HOME/.claude/skills" "claude skills"
+link_children "$DOTFILES/agent-skills" "$HOME/.agents/skills" "shared agent skills"
 
-echo "==> Cursor workspace rules"
-if [[ -d "$DOTFILES/cursor/rules" ]]; then
-  run mkdir -p "$GIT_ROOT/.cursor/rules"
-  for rule in "$DOTFILES/cursor/rules"/*.mdc; do
-    [[ -f "$rule" ]] || continue
-    name="$(basename "$rule")"
-    link_path "$rule" "$GIT_ROOT/.cursor/rules/$name"
-  done
-fi
+echo "==> Agent rules"
+link_path "$DOTFILES/agent-rules/AGENTS.md" "$HOME/.claude/rules/dotfiles.md"
+link_path "$DOTFILES/agent-rules/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 echo "==> OpenClaw workspace markdown"
 OC_SRC="$DOTFILES/openclaw/workspace"
