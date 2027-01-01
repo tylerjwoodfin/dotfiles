@@ -53,6 +53,16 @@ That requires `~/git/agents` to be checked out. Or ask your agent: *symlink the 
 
 The playbook runs the same script with `--tags=agent-skills`.
 
+## BetterTouchTool
+Gestures and shortcuts are shared between Macs as one exported preset. Keep BetterTouchTool's own iCloud sync off.
+
+```bash
+bash ~/git/dotfiles/scripts/btt_preset.sh export   # after changing a gesture, then commit and push
+bash ~/git/dotfiles/scripts/btt_preset.sh import   # on the other Macs, after git pull
+```
+
+Details: [bettertouchtool/README.md](bettertouchtool/README.md).
+
 ## uBlock Origin
 Custom filter lists are LAN-hosted (not in this public repo).
 

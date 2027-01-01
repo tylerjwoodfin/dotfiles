@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Apply stow configuration and sync BetterTouchTool settings.
+Apply stow configuration.
 
-This script manages dotfiles using GNU stow, handles conflicts by moving
-them to a backup directory, and syncs BetterTouchTool settings bidirectionally.
+This script manages dotfiles using GNU stow and handles conflicts by moving
+them to a backup directory. BetterTouchTool is handled separately; see
+bettertouchtool/README.md.
 """
 import subprocess
 import re
@@ -94,24 +95,6 @@ def move_conflicts(conflicts):
     return moved
 
 
-def get_newest_mtime(directory):
-    """Get the newest modification time from files in a directory."""
-    if not directory.exists():
-        return 0
-
-    newest = 0
-    for root, _, files in os.walk(directory):
-        for file in files:
-            filepath = Path(root) / file
-            try:
-                mtime = filepath.stat().st_mtime
-                if mtime > newest:
-                    newest = mtime
-            except (OSError, FileNotFoundError):
-                pass
-    return newest
-
-
 def configure_iterm2():
     """
     Configure iTerm2 to load preferences from ~/git/dotfiles/iterm2.
@@ -162,62 +145,6 @@ def configure_iterm2():
         return False
 
 
-def sync_bettertouchtool():
-    """Bidirectionally sync BetterTouchTool settings based on which is newer."""
-    hostname = os.uname().nodename
-    if hostname != "icecream":
-        return None
-
-    library_dir = HOME / "Library" / "Application Support" / "BetterTouchTool"
-    repo_dir = DOTFILES / "Library" / "Application Support" / "BetterTouchTool"
-
-    if not library_dir.exists():
-        print("BetterTouchTool directory not found in Library, skipping sync.")
-        return None
-
-    # Ensure repo directory parent exists
-    repo_dir.parent.mkdir(parents=True, exist_ok=True)
-
-    # Get newest modification times
-    library_mtime = get_newest_mtime(library_dir)
-    repo_mtime = get_newest_mtime(repo_dir)
-
-    # Determine sync direction
-    if library_mtime > repo_mtime:
-        source = library_dir
-        dest = repo_dir
-        direction = "Library → Repo"
-    else:
-        source = repo_dir
-        dest = library_dir
-        direction = "Repo → Library"
-
-    # If repo doesn't exist yet, always sync from Library
-    if not repo_dir.exists():
-        source = library_dir
-        dest = repo_dir
-        direction = "Library → Repo (initial)"
-
-    cmd = ["rsync", "-avh", "--delete", "--progress", f"{source}/", f"{dest}/"]
-
-    try:
-        print(f"Syncing BetterTouchTool settings: {direction}")
-        result = subprocess.run(cmd, text=True, check=False)
-        if result.returncode == 0:
-            print(f"✓ BetterTouchTool settings synced: {direction}")
-            return True
-        print(
-            f"✗ Failed to sync BetterTouchTool settings (exit code: {result.returncode})"
-        )
-        return False
-    except FileNotFoundError:
-        print("✗ rsync command not found")
-        return False
-    except OSError as e:
-        print(f"✗ Error syncing BetterTouchTool: {e}")
-        return False
-
-
 def main():
     """Main function to apply stow and handle conflicts."""
     # Check if stow is available
@@ -250,9 +177,6 @@ def main():
 
     # Configure iTerm2 custom preferences folder (macOS only)
     configure_iterm2()
-
-    # Sync BetterTouchTool settings if on icecream
-    sync_bettertouchtool()
 
     # Agent skills + OpenClaw AI markdown (see README.md, openclaw/README.md)
     link_script = DOTFILES / "scripts" / "link_ai_markdown.sh"
