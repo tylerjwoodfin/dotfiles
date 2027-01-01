@@ -1,0 +1,578 @@
+{
+  "BTTPresetName" : "Universal-Tyler-BTT",
+  "BTTPresetColor" : "220.575000, 148.777838, 81.612750, 255.000000",
+  "BTTPresetUUID" : "C0D4530F-C2F7-438B-9155-F2C6162CE72A",
+  "BTTPresetContent" : [
+    {
+      "BTTAppBundleIdentifier" : "BT.G",
+      "BTTAppName" : "Global",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTAppSpecificSettings" : {
+        "BTTDisableGlobalTriggers" : false
+      },
+      "BTTTriggers" : [
+        {
+          "BTTLastUpdatedAt" : 1798795500.6848311,
+          "BTTTriggerType" : 674,
+          "BTTTriggerTypeDescriptionReadOnly" : "Menubar Item: Screenshot",
+          "BTTTriggerTypeDescription" : "Screenshot",
+          "BTTTriggerClass" : "BTTTriggerTypeOtherTriggers",
+          "BTTUUID" : "717D5DC4-987D-4AD4-869A-1A592C546F3D",
+          "BTTOrder" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849289,
+              "BTTTriggerParentUUID" : "717D5DC4-987D-4AD4-869A-1A592C546F3D",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "DEF1760F-AC0A-46ED-8D98-9C757E8C9D34",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTLayoutIndependentActionChar" : "4",
+              "BTTShortcutToSend" : "56,55,21",
+              "BTTOrder" : 18
+            }
+          ],
+          "BTTIconData" : "iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAYAAABxLuKEAAAEDmlDQ1BrQ0dDb2xvclNwYWNlR2VuZXJpY1JHQgAAOI2NVV1oHFUUPpu5syskzoPUpqaSDv41lLRsUtGE2uj+ZbNt3CyTbLRBkMns3Z1pJjPj_KRpKT4UQRDBqOCT4P9bwSchaqvtiy2itFCiBIMo+ND6R6HSFwnruTOzu5O4a73L3PnmnO9+595z7t4LkLgsW5beJQIsGq4t5dPis8fmxMQ6dMF90A190C0rjpUqlSYBG+PCv9rt7yDG3tf2t_f_Z+uuUEcBiN2F2Kw4yiLiZQD+FcWyXYAEQfvICddi+AnEO2ycIOISw7UAVxieD_Cyz5mRMohfRSwoqoz+xNuIB+cj9loEB3Pw2448NaitKSLLRck2q5pOI9O9g_t_tkXda8Tbg0+PszB9FN8DuPaXKnKW4YcQn1Xk3HSIry5ps8UQ_2W5aQnxIwBdu7yFcgrxPsRjVXu8HOh0qao30cArp9SZZxDfg3h1wTzKxu5E_LUxX5wKdX5SnAzmDx4A4OIqLbB69yMesE1pKojLjVdoNsfyiPi45hZmAn3uLWdpOtfQOaVmikEs7ovj8hFWpz7EV6mel0L9Xy23FMYlPYZenAx0yDB1_PX6dledmQjikjkXCxqMJS9WtfFCyH9XtSekEF+2dH+P4tzITduTygGfv58a5VCTH5PtXD7EFZiNyUDBhHnsFTBgE0SQIA9pfFtgo6cKGuhooeilaKH41eDs38Ip+f4At1Rq_sjr6NEwQqb_I_DQqsLvaFUjvAx+eWirddAJZnAj1DFJL0mSg_gcIpPkMBkhoyCSJ8lTZIxk0TpKDjXHliJzZPO50dR5ASNSnzeLvIvod0HG_mdkmOC0z8VKnzcQ2M_Yz2vKldduXjp9bleLu0ZWn7vWc+l0JGcaai10yNrUnXLP_8Jf59ewX+c3Wgz+B34Df+vbVrc16zTMVgp9um9bxEfzPU5kPqUtVWxhs6OiWTVW+gIfywB9uXi7CGcGW_zk98k_kmvJ95IfJn_j3uQ+4c5zn3Kfcd+AyF3gLnJfcl9xH3OfR2rUee80a+6vo7EK5mmXUdyfQlrYLTwoZIU9wsPCZEtP6BWGhAlhL3p2N6sTjRdduwbHsG9kq32sgBepc+xurLPW4T9URpYGJ3ym4+8zA05u44QjST8ZIoVtu3qE7fWmdn5LPdqvgcZz8Ww8BWJ8X3w0PhQ_wnCDGd+LvlHs8dRy6bLLDuKMaZ20tZrqisPJ5ONiCq8yKhYM5cCgKOu66Lsc0aYOtZdo5QCwezI4wm9J_v0X23mlZXOfBjj8Jzv3WrY5D+CsA9D7aMs2gGfjve8ArD6mePZSeCfEYt8CONWDw8FXTxrPqx_r9Vt4biXeANh8vV7_+_16ffMD1N8AuKD_A_8leAvFY9bLAAAAOGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAACoAIABAAAAAEAAABGoAMABAAAAAEAAABGAAAAAE3tIiIAAAX3SURBVHgB7ZjJjxVFHMcRWQSXYUTQROCNMi6DBoMCLrgEglviEhPjaaIXbx6U+Ad4Uw8mHtSDFzyIJkQTDRmjRqIiaIJBDZC4gAFmccENUUFUXD6fpGvy8pjuqdfTPTKkvskn3a+76ldV3_51VfWbNCkpOZAcSA4kB5IDyYHkQHIgOZAcSA4kB5IDyYHkQC0OnFRL1JGDTufybbACFsEpEKN_KPQ1fAQvwRCcMJrNSJ6EnXAAjsK_kWjMYRiEV2EpnBDqYBQPw274E2INaS2nQZr6LHTDhNZUen8L7IJ2sqTVlObfB4m1BjqhtqngZIKX1UIq9sD50JVhZ3+Fv8A5xfnkKbgQJkMVMu41YPZo+O9wXOlpevMdhKf5N+fvw+UwDS6D7eD1UKbK40Hi3gWnQeWZ007G2PiMJpw3umAKKO__AXvBFcdM0aTKO01MZeasBNv7CRyL12x7JHytw0PitBo5+MXwPHwJToRVPv26Yx2iv1vA+c5srkQ6vQx8KnUPoO74rorXQyXmzCHQBphoWZJn8luMZS4UKswPRYWcV26AuuYK03wA9oPZeTp0w0yoQ1cS1DmoUDHGaIidrVJ7CbYV3oAPQHOcGG1LZsFyuB18jRdAs8zeL+AhcFf8OCyBGDOjVrEYY2ivsmz5nljvwjpwYP7+GRxos9wGmEGadxH0wio4E5T7JD8PPoQj0AfzodVALh2jqMyPNeaY6CUuDFHnFXgT3O9oSJ7MHid7+RY0TrPuhHNB+To4mYqTaTtbD4oXa7yMMTOegfWgQT5x5b6jB9w9d4By47YHPgP3RRroK_cpWNf9UyfcCvtBY3zlQjZxOnaNhzE+7U3wAnwF_tYQB7IIVoNfzGeDcrDbYCNohlmjQc5LL4Jzzx1wMawBV585UGnGEG9UNShh42XxFbgEQsd9GJeCT97VKC9uf1bGuuEBelwMZmBevZjrDeqPWQaJaSyvzCPUN0PUZHBg68EsyKsTrlvGstaxrjLWYxDKlDk2DDRWGaRM49ZxxeiGsBKcw7mD8os4NqZlH4W5oIy1EIwdG6O1XIO6hQpPobBQyZv+_7IZvgE7pu6GleCKEivLWueerIKxwjzk6lWL6jTGTm+F0HnbWgXOGe3KOUlzzBal6W9nR39XrjqNcfXZAx6VK4crjzvPdmUdX8OzsorGNGtC7OxydYc6jTHl3a+E18jBhdWlzAise0ZW0Zjub0Ls7HJ1hzqNMe1PhZD+btx8BcrKumG3bEy_30LssjFz69VpjLHnQWjDQQ1BGByn0bLOIGiuMub87OjvyhU6XXlgArqhc9L0qHziO2DAH22qn_LbIWRca+w2w41evG5jrqYLTpoh5Tdw_h4cglj9RsFN0JdVMJYxr4JgenarukOdxjgAN2VLIQzgc843wy7w4280WWY3+DVuXWWsZWDsYDin468GTTr7l2UjdV1mwyBcWR6ET8BsyIvrPctYNqxGxjCWMfPqxVxvUH_MMkhMY3ll3GvcB837lxn8vgKegwNwGI5keO61tbAEmnfJxrgX8tqKvd4gRqHCUywqZJB9RQUi7rma9MIW+AXCxsxXeQFcB_NADYLlBiCUs58dcC2sy845lFYXNftL184qakzskygq9yNxHoAuaFeadj_4F0ZRG7H3Gu12YKTyBoltsKicT99seQ1uhOZXi58jylduNfSBexljFLURe69BnEJNKbxb7U1fB3erN8Fy2AOvwzuwE3zd_OD0m+oCsNzNsBA6YTz7OrxS0G6udHdf7t1yN3yyR8H_WsRl2Wzwjykn22kwE8wYDdHUqmTb50F_UcCYp2CHTeNZRYHavOdAp2aEpdgQdrpKE4zZKuep8FdI673h3zEbPJ_oxuEa9Z7UbYq93wZmZqFijHH7_jL8UBhpYtx0r+RniXulQrm9Hk2mnX9P9oCT4HSIeQUpdtzIMTgdfAxPgFsHX9tctZO6s4nSCyvAbXlMtlHsf5cGOB3sgLXgt1ehKdxPSg4kB5IDyYHkQHIgOZAcSA4kB5IDyYHkQHIgOVCXA_8ByvnQjNiuLRcAAAAASUVORK5CYII=",
+          "BTTGestureNotes" : "Screenshot",
+          "BTTTriggerConfig" : {
+            "BTTTouchBarButtonLineHeight" : 0,
+            "BTTTouchBarButtonColor" : "0.000000, 0.000000, 0.000000, 0.000000",
+            "BTTTouchBarButtonTextAlignment" : 0,
+            "BTTTouchBarButtonFontSize" : 15,
+            "BTTTouchBarButtonTopMargin" : 0,
+            "BTTTouchBarItemIconWidth" : 22,
+            "BTTTouchBarScriptUpdateInterval" : 0,
+            "BTTTouchBarAlternateBackgroundColor" : "0.000000, 0.000000, 0.000000, 0.000000",
+            "BTTTouchBarAppleScriptStringRunOnInit" : false,
+            "BTTTouchBarOnlyShowIcon" : 1,
+            "BTTTouchBarItemIconHeight" : 22,
+            "BTTTouchBarButtonBaselineOffset" : 0
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684947,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "7A2D0FD8-DF06-440F-AD73-25BD21791D5E",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "3",
+          "BTTShortcutKeyCode" : 20,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684845,
+              "BTTTriggerParentUUID" : "7A2D0FD8-DF06-440F-AD73-25BD21791D5E",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "A95E17FC-30B1-4473-AF6A-8CF4D82F8C9F",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTLayoutIndependentActionChar" : "w",
+              "BTTAutoAdaptActionToKeyboardLayout" : true,
+              "BTTGenericActionConfig" : "autoAdapt",
+              "BTTShortcutToSend" : "55,13",
+              "BTTOrder" : 28
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684938,
+          "BTTTriggerType" : 108,
+          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Up",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "DBDF24E5-8BBD-4BE9-BF4C-C6C3C5EF6059",
+          "BTTOrder" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684917,
+              "BTTTriggerParentUUID" : "DBDF24E5-8BBD-4BE9-BF4C-C6C3C5EF6059",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "D6276820-7488-4C50-B112-657A91FABEEF",
+              "BTTPredefinedActionType" : 112,
+              "BTTPredefinedActionName" : "Enter Fullscreen (If Supported)",
+              "BTTOrder" : 34
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849089,
+          "BTTTriggerType" : 1102,
+          "BTTTriggerTypeDescriptionReadOnly" : "Double Middle Mouse Button",
+          "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
+          "BTTUUID" : "E377CC09-4CA4-4352-B71A-AD9DF3B8ED67",
+          "BTTOrder" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684823,
+              "BTTTriggerParentUUID" : "E377CC09-4CA4-4352-B71A-AD9DF3B8ED67",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "62E44031-1748-4CE8-8863-F1586C83E4DE",
+              "BTTPredefinedActionType" : 112,
+              "BTTPredefinedActionName" : "Enter Fullscreen (If Supported)",
+              "BTTOrder" : 33
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6848359,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "32D9F328-115C-467D-AAFF-5F5E9643230E",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "2",
+          "BTTShortcutKeyCode" : 19,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 1,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6848969,
+              "BTTTriggerParentUUID" : "32D9F328-115C-467D-AAFF-5F5E9643230E",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "F49CBD08-EDC5-4A13-9FAB-BE412DC846FC",
+              "BTTPredefinedActionType" : 114,
+              "BTTPredefinedActionName" : "Move Right a Space",
+              "BTTOrder" : 31
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684871,
+          "BTTTriggerType" : 107,
+          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Swipe Down",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "3CE93073-B913-47DF-B2FF-9A27CBDC9DF5",
+          "BTTOrder" : 1,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849999,
+              "BTTTriggerParentUUID" : "3CE93073-B913-47DF-B2FF-9A27CBDC9DF5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "7F38A5CE-DAAB-4ECB-AEA4-10A7EF70B650",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTLayoutIndependentActionChar" : "w",
+              "BTTShortcutToSend" : "55,13",
+              "BTTOrder" : 39
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684866,
+          "BTTTriggerType" : 102,
+          "BTTTriggerTypeDescriptionReadOnly" : "3 Finger Swipe Up",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "09E1D9BB-9512-41C3-B3EC-9882F95F8070",
+          "BTTOrder" : 2,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849132,
+              "BTTTriggerParentUUID" : "09E1D9BB-9512-41C3-B3EC-9882F95F8070",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "170482EC-D88F-45A9-B283-047D5972B292",
+              "BTTPredefinedActionType" : 24,
+              "BTTPredefinedActionName" : "Volume Up",
+              "BTTOrder" : 38
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684973,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "0FE03DF7-874E-47F0-86DC-3AC63E665F1A",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "4",
+          "BTTShortcutKeyCode" : 21,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 2,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684819,
+              "BTTTriggerParentUUID" : "0FE03DF7-874E-47F0-86DC-3AC63E665F1A",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "4D0F3809-7CA7-4071-A3A9-027596731473",
+              "BTTPredefinedActionType" : 113,
+              "BTTPredefinedActionName" : "Move Left a Space",
+              "BTTOrder" : 31
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6848412,
+          "BTTTriggerType" : 103,
+          "BTTTriggerTypeDescriptionReadOnly" : "3 Finger Swipe Down",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "3123E13F-105A-47FB-B9DF-6849A5A97472",
+          "BTTOrder" : 3,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849909,
+              "BTTTriggerParentUUID" : "3123E13F-105A-47FB-B9DF-6849A5A97472",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "FC1075DB-4024-449C-BD84-1AC978D46569",
+              "BTTPredefinedActionType" : 25,
+              "BTTPredefinedActionName" : "Volume Down",
+              "BTTOrder" : 39
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849871,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "DB195CB8-B387-40F9-BD64-4E5597DFBF37",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "5",
+          "BTTShortcutKeyCode" : 23,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 3,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849689,
+              "BTTTriggerParentUUID" : "DB195CB8-B387-40F9-BD64-4E5597DFBF37",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "3D01E95D-89D6-4164-A937-B973DEEA8877",
+              "BTTPredefinedActionType" : 114,
+              "BTTPredefinedActionName" : "Move Right a Space",
+              "BTTOrder" : 32
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684808,
+          "BTTTriggerType" : 100,
+          "BTTTriggerTypeDescriptionReadOnly" : "3 Finger Swipe Left",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "5E3BCBB4-E720-4933-8639-7E632186CEC9",
+          "BTTOrder" : 4,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6848788,
+              "BTTTriggerParentUUID" : "5E3BCBB4-E720-4933-8639-7E632186CEC9",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "ACB17A08-94C8-428F-B3AF-5DA3121549CD",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "58,55,125",
+              "BTTOrder" : 37
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849508,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "929BE950-A587-4A39-A1DD-26637E482177",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "7",
+          "BTTShortcutKeyCode" : 26,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 4,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6848621,
+              "BTTTriggerParentUUID" : "929BE950-A587-4A39-A1DD-26637E482177",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "30BEF71F-C3F1-4ED9-8B81-BFE940B6E39D",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "58,55,126",
+              "BTTOrder" : 29
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684942,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "A873D364-C1CD-484D-8549-178023AE39AD",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "8",
+          "BTTShortcutKeyCode" : 28,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 5,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684875,
+              "BTTTriggerParentUUID" : "A873D364-C1CD-484D-8549-178023AE39AD",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "DA4AD936-B990-4967-9A35-890A28202AF0",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "58,55,125",
+              "BTTOrder" : 30
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.685004,
+          "BTTTriggerType" : 101,
+          "BTTTriggerTypeDescriptionReadOnly" : "3 Finger Swipe Right",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "FF0B0EF4-37E3-459B-89A1-3D99A955D4B6",
+          "BTTOrder" : 5,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684814,
+              "BTTTriggerParentUUID" : "FF0B0EF4-37E3-459B-89A1-3D99A955D4B6",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "22603C1B-7137-471C-AEEA-E53CBF256C77",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "58,55,126",
+              "BTTOrder" : 38
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849952,
+          "BTTTriggerType" : 182,
+          "BTTTriggerTypeDescriptionReadOnly" : "Corner Click Top Left",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "4FC625BC-79E8-430A-9CC0-D08D651E734E",
+          "BTTOrder" : 6,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684901,
+              "BTTTriggerParentUUID" : "4FC625BC-79E8-430A-9CC0-D08D651E734E",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "D4A52400-8B7E-4281-B639-799A19FF4A42",
+              "BTTPredefinedActionType" : 5,
+              "BTTPredefinedActionName" : "Mission Control",
+              "BTTOrder" : 40
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849561,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "D8EA26ED-F282-4033-86B9-DB27447790D5",
+          "BTTAdditionalConfiguration" : "8388608",
+          "BTTShortcutKeyboardType" : 13623,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "F13",
+          "BTTShortcutKeyCode" : 105,
+          "BTTShortcutAdvancedModifierKeys" : "8388608",
+          "BTTShortcutModifierKeys" : 8388608,
+          "BTTOrder" : 6,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849051,
+              "BTTTriggerParentUUID" : "D8EA26ED-F282-4033-86B9-DB27447790D5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "EF3171F5-B07C-4CB5-AC1F-D8F45892F748",
+              "BTTPredefinedActionType" : 167,
+              "BTTPredefinedActionName" : "Show Emoji & Symbol  or  Character Palette",
+              "BTTOrder" : 29
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849329,
+          "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
+          "BTTUUID" : "3710C5F5-1EDE-4AD0-AD4D-166933A3257D",
+          "BTTOrder" : 7
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684978,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "8F6FC26B-877E-4F8A-A4E2-0E2AB03456E5",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "-",
+          "BTTShortcutKeyCode" : 78,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 7,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6848831,
+              "BTTTriggerParentUUID" : "8F6FC26B-877E-4F8A-A4E2-0E2AB03456E5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "481C93D3-D18B-4CD5-A318-BDCC3A9019CE",
+              "BTTPredefinedActionType" : 27,
+              "BTTPredefinedActionName" : "Next",
+              "BTTOrder" : 46
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684983,
+          "BTTTriggerType" : 110,
+          "BTTTriggerTypeDescriptionReadOnly" : "4 Finger Tap",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "CBD9562C-B309-443F-A9BC-3A9DD9E58C44",
+          "BTTOrder" : 8,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6848578,
+              "BTTTriggerParentUUID" : "CBD9562C-B309-443F-A9BC-3A9DD9E58C44",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "6FC906AF-81BB-4B68-83D8-9F1CBBA3BE08",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTLayoutIndependentActionChar" : "4",
+              "BTTShortcutToSend" : "56,55,21",
+              "BTTOrder" : 35
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684854,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "E1E87514-4015-4D5D-A690-4DF988870835",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "0",
+          "BTTShortcutKeyCode" : 29,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 8,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.684921,
+              "BTTTriggerParentUUID" : "E1E87514-4015-4D5D-A690-4DF988870835",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "1EA75609-F26C-4DD9-9221-ED680F70E7F6",
+              "BTTPredefinedActionType" : 26,
+              "BTTPredefinedActionName" : "Previous",
+              "BTTOrder" : 47
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.6849608,
+          "BTTTriggerType" : 104,
+          "BTTTriggerTypeDescriptionReadOnly" : "3 Finger Tap",
+          "BTTTriggerClass" : "BTTTriggerTypeTouchpadAll",
+          "BTTUUID" : "40BBB3E1-3C5F-40CF-A0EF-7D400B59B725",
+          "BTTOrder" : 9,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6848269,
+              "BTTTriggerParentUUID" : "40BBB3E1-3C5F-40CF-A0EF-7D400B59B725",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "9F4CD8C5-D502-4E84-9EFE-C957BD546955",
+              "BTTPredefinedActionType" : 1,
+              "BTTPredefinedActionName" : "Middle Click (At Current Mouse Position)",
+              "BTTOrder" : 35
+            }
+          ]
+        },
+        {
+          "BTTLastUpdatedAt" : 1798795500.684849,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "5BA5C36D-94A9-4887-A749-F68147FC3FD2",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutScope" : 1,
+          "BTTShortcutKeyboardType" : 1579,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "+",
+          "BTTShortcutKeyCode" : 69,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 9,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798795500.6849651,
+              "BTTTriggerParentUUID" : "5BA5C36D-94A9-4887-A749-F68147FC3FD2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "311B77E6-4F30-4FA8-8B4D-62CAA6B4BDA3",
+              "BTTPredefinedActionType" : 23,
+              "BTTPredefinedActionName" : "Play or Pause",
+              "BTTOrder" : 48
+            }
+          ],
+          "BTTTriggerConfig" : {
+            "BTTKeyboardShortcutScope" : 1
+          }
+        }
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier" : "BT.L",
+      "BTTAppName" : "Recently Used",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTTriggers" : [
+
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier" : "com.apple.finder",
+      "BTTAppName" : "Finder",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTTriggers" : [
+
+      ]
+    }
+  ],
+  "BTTPresetSnapAreas" : [
+
+  ]
+}
